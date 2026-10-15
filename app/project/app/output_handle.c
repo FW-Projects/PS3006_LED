@@ -40,6 +40,25 @@ void Power_Output_Control_Loop(void)
 	static uint16_t g_voltage_compensation = 0;
 	static uint16_t g_current_compensation = 0;
 
+	
+	
+	if(ps305d.output_state != OUTPUT)
+	{
+		
+		dac_output_buffer_enable(DAC1_SELECT, TRUE);
+		dac_output_buffer_enable(DAC2_SELECT, TRUE);
+		
+	    // 更新DAC2输出
+		dac_1_data_set(DAC1_12BIT_RIGHT, 0);
+		// 更新DAC2输出
+		dac_2_data_set(DAC2_12BIT_RIGHT, 0);
+		return;
+	}
+	
+	
+	
+	
+	
 #if 0
     // 1. 采集实际输出
     uint16_t actual_voltage = ps305d.system_parameters.actual_voltage_data;
@@ -114,7 +133,7 @@ void Power_Output_Control_Loop(void)
 	if (ps305d.General_parameters.v_pid_update_flag == true && ps305d.General_parameters.ocp_triggered_flag == false)
 	{
 		g_volt_pid_update_times++;
-		if (g_volt_pid_update_times >= 500)
+		if (g_volt_pid_update_times >= 50)
 		{
 			ps305d.General_parameters.v_pid_update_flag = false;
 			g_volt_pid_update_times = 0;
@@ -122,7 +141,7 @@ void Power_Output_Control_Loop(void)
 			
 			if(ps305d.system_parameters.set_voltage_data <= 2000)
 			{
-			ps305d.system_parameters.compensation_voltage_data = check_compensation(
+			    ps305d.system_parameters.compensation_voltage_data = check_compensation(
 				ps305d.system_parameters.set_voltage_data,
 				ps305d.system_parameters.actual_voltage_data);
 			}
@@ -170,6 +189,8 @@ void Power_Output_Control_Loop(void)
 					   ps305d.system_parameters.set_current_data,
 					   ps305d.system_parameters.compensation_voltage_data,
 					   ps305d.system_parameters.compensation_current_data);
+	
+	
 #endif
 }
 
@@ -200,7 +221,7 @@ void dac_output_control(uint16_t base_voltage, uint16_t base_current, int com_vo
 	/************************** 电流DAC输出控制 **************************/
 	if (g_last_set_current_data != ps305d.system_parameters.set_current_data)
 	{
-		g_last_set_current_data = ps305d.system_parameters.set_current_data;
+		//g_last_set_current_data = ps305d.system_parameters.set_current_data;
 
 		// 自动切换dac输出缓存
 		dac_buffer_auto_switch(DAC1_SELECT, base_current, I_DAC_THRESHOLD_VALUE);
@@ -229,10 +250,11 @@ void dac_output_control(uint16_t base_voltage, uint16_t base_current, int com_vo
 		dac_1_data_set(DAC1_12BIT_RIGHT, g_dac_current_value);
 	}
 
+
 	/************************** 电压DAC输出控制 **************************/
 	if (g_last_set_voltage_data != ps305d.system_parameters.set_voltage_data)
 	{
-		g_last_set_voltage_data = ps305d.system_parameters.set_voltage_data;
+		//g_last_set_voltage_data = ps305d.system_parameters.set_voltage_data;
 
 		// 自动切换dac输出缓存
 		dac_buffer_auto_switch(DAC2_SELECT, base_voltage, V_DAC_THRESHOLD_VALUE);
@@ -257,7 +279,7 @@ void dac_output_control(uint16_t base_voltage, uint16_t base_current, int com_vo
 		if (g_dac_voltage_value <= DAC_VOLTAGE_MIN_VALUE)
 		{
 			g_dac_voltage_value = DAC_VOLTAGE_MIN_VALUE;
-		}
+		} 
 
 		// 更新DAC1输出
 		dac_2_data_set(DAC2_12BIT_RIGHT, g_dac_voltage_value);

@@ -5,8 +5,8 @@
 #define WORK_TASK_TIME          40 
 // 过流保护相关
 #define CONT_OCP_PROTECT_TIME_VAL    250    // 持续过流保护恢复时间
-#define OCP_TRIGGER_NUMBER_VAL       5       // 过流触发次数阈值
-#define CV_TRIGGER_NUMBER_VAL        5       // 恒压恢复触发次数阈值
+#define OCP_TRIGGER_NUMBER_VAL       10       // 过流触发次数阈值
+#define CV_TRIGGER_NUMBER_VAL        10       // 恒压恢复触发次数阈值
 // 风扇控制相关
 #define FAN_CHECK_INTERVAL           3000    // 风扇温度检测间隔
 #define FAN_PWM_BASE_VAL             5599    // 风扇PWM基准值

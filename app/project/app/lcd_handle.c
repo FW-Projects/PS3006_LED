@@ -178,6 +178,33 @@ void led_display_handle(void)
 
 void current_display_handle(void)
 {
+   
+	if(ps305d.General_parameters.reset_flag == true)
+	{
+			ps305d.General_parameters.reset_time++;
+			if(ps305d.General_parameters.reset_time == 1)
+			{
+			    Disp_one_person(0, CHAR_reset);
+				Disp_one_person(2, CHAR_reset);
+				Disp_one_person(4, CHAR_reset);
+				Disp_one_person(6, CHAR_reset);
+				Disp_one_person(8, CHAR_reset);
+				Disp_one_person(10, CHAR_reset);
+			    Disp_one_person(12, CHAR_reset);
+				Disp_one_person(14, CHAR_reset);
+			}
+			
+		    if(ps305d.General_parameters.reset_time>8000)
+		    {
+		        ps305d.General_parameters.reset_time = 0;
+		    	ps305d.General_parameters.reset_flag = false;
+		    }
+			 
+			
+			return;
+		    
+    }
+
 	static int set_display_times = SET_SHOW_TIMES;
 	if (ps305d.General_parameters.set_cur_flag == true)
 	{
@@ -207,7 +234,14 @@ void current_display_handle(void)
 				//				{
 				//					ps305d.system_parameters.last_actual_current_data = ps305d.system_parameters.actual_current_data;
 				if (ps305d.output_state == OUTPUT)
-					Actual_Current_display(ps305d.system_parameters.actual_current_data);
+				{
+					if(ps305d.General_parameters.ocp_triggered_flag)
+						Actual_Current_display(0);
+					else
+				    Actual_Current_display(ps305d.system_parameters.actual_current_data);
+					
+				}
+					
 				else
 					Actual_Current_display(0);
 				//				}
@@ -228,6 +262,11 @@ void current_display_handle(void)
 
 void voltage_display_handle(void)
 {
+	if(ps305d.General_parameters.reset_flag == true)
+	{
+		return;   
+    }
+	
 	static int set_display_times1 = SET_SHOW_TIMES;
 	if (ps305d.General_parameters.set_vol_flag == true)
 	{
@@ -253,7 +292,7 @@ void voltage_display_handle(void)
 			ps305d.system_parameters.actual_display_times1 = 0;
 			if (ps305d.system_parameters.last_set_voltage_data != ps305d.system_parameters.set_voltage_data)
 			{
-				//				ps305d.system_parameters.last_set_voltage_data = ps305d.system_parameters.set_voltage_data;
+				//ps305d.system_parameters.last_set_voltage_data = ps305d.system_parameters.set_voltage_data;
 				Set_Voltage_display(ps305d.system_parameters.set_voltage_data);
 			}
 		}
@@ -266,8 +305,8 @@ void voltage_display_handle(void)
 				ps305d.system_parameters.actual_display_times1 = ACTUAL_SHOW_TIMES;
 				if (ps305d.system_parameters.last_actual_voltage_data != ps305d.system_parameters.actual_voltage_data)
 				{
-					ps305d.system_parameters.last_actual_voltage_data = ps305d.system_parameters.actual_voltage_data;
-					Actual_Voltage_display(ps305d.system_parameters.actual_voltage_data);
+					//ps305d.system_parameters.last_actual_voltage_data = ps305d.system_parameters.actual_voltage_data;
+					Set_Voltage_display(ps305d.system_parameters.actual_voltage_data);
 				}
 			}
 		}
@@ -341,7 +380,7 @@ void Check_QC_PD(void)
 
 void Quick_charge_display_handle(void)
 {
-	static char quick_charge_runtime = 0x01;
+	static uint16_t quick_charge_runtime = 0x01;
 	static float typec_disp_crt = 0x00, typec_disp_vlt = 0x00;
 	static float usb_disp_crt = 0x00, usb_disp_vlt = 0x00;
 
@@ -706,6 +745,29 @@ void Actual_Typec_Current_display(uint16_t typec_current_data)
 	Disp_one_person(34, table[bai] | 0x02);  
 	Disp_one_person(36, table[shi]);
 	Disp_one_person(38, table[ge]);
+}
+
+void Actual_Typec_Voltage_display(uint16_t typec_voltage_data)
+{
+	uint8_t t, dat;
+
+	for (t = 0; t < 3; t++)
+	{
+		dat = get_digit(typec_voltage_data, t);
+		dat = table[dat];
+
+		if (t == 0)
+		{
+			if (typec_voltage_data < 100)
+				dat |= 0x02;
+		}
+		else if (t == 1)
+		{
+			if (typec_voltage_data >= 100)
+				dat |= 0x02;
+		}
+		Disp_one_person((t * 2) + 28, dat);
+	}
 }
 
 void Actual_Usb_Current_display(uint16_t usb_current_data)

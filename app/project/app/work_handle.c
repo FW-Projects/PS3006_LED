@@ -487,6 +487,7 @@ void CC_handle(void)
 		if (cv_times > CV_TRIGGER_NUMBER_VAL)
 		{
 			cv_times = 0;
+
 			ps305d.work_mode = CV;
 			cv_state = CV_STATE_IDLE;
 		}
@@ -502,9 +503,13 @@ void CC_handle(void)
 				cont_ocp_protect_time = CONT_OCP_PROTECT_TIME_VAL;
 		}
 		else
-			ps305d.work_mode = CC;
+		{
+			if(ps305d.system_parameters.actual_current_data >= MAX_CURRENT_MA)
+		    ps305d.work_mode = CC;
+		}	
+			
 	}
-	si01_max_fla 0;
+	//si01_max_fla 0;
 }
 
 /************************** 输出控制函数 **************************/
@@ -563,7 +568,12 @@ void voltage_transformer_control(void)
 	static uint8_t check_times = 0;		 // 检测计数（防抖）
 	static uint16_t last_voltage = 0x00; // 上一次设置电压（防抖）
 	static uint8_t first_in = false;	 // 首次进入标记
-
+    static float power = 0;
+    static bool switch_gear_flag = false;
+    static uint32_t switch_gear_time = 0;
+	
+	
+	
 	if ((last_voltage != ps305d.system_parameters.set_voltage_data || first_in == false))
 	{
 		last_voltage = ps305d.system_parameters.set_voltage_data;
@@ -571,26 +581,70 @@ void voltage_transformer_control(void)
 
 		if (ps305d.system_parameters.set_voltage_data < VOLT_GEAR_5V)
 		{
+			//if(ps305d.system_parameters.actual_current_data>5400)
+
+			power = ((float)ps305d.system_parameters.actual_voltage_data / 100 * ((float)ps305d.system_parameters.actual_current_data / 1000));
+			
+			if( power>=15)
+			{
+			    switch_gear_flag = true;
+				switch_gear_time = 0;
+			}
+			
+			if(ps305d.output_state == NO_OUTPUT)	
+	        {
+		        switch_gear_time = 0;
+		        switch_gear_flag = false;
+	        }
+			
+			
+			if(switch_gear_flag)
+			{
+				switch_gear_time++;
+				if(switch_gear_time>=28000)
+				{
+				    switch_gear_time = 0;
+					switch_gear_flag = false;
+				}
+				goto open_gear_14;
+			    
+			}
+			open_gear_5:
+
 			JK_1_LOW;
 			JK_2_HIGH;
+
 		}
 		else if (ps305d.system_parameters.set_voltage_data < VOLT_GEAR_14V)
 		{
+			if(((float)ps305d.system_parameters.actual_voltage_data / 100 <4.5))
+			  goto open_gear_5;
+			open_gear_14:
 			JK_1_HIGH;
 			JK_2_HIGH;
 		}
 		else if (ps305d.system_parameters.set_voltage_data < VOLT_GEAR_21V)
 		{
+			
+			
+			if(((float)ps305d.system_parameters.actual_voltage_data / 100 <4.5))
+			  goto open_gear_5;
 			JK_1_LOW;
 			JK_2_LOW;
 		}
 		else
 		{
+			if(((float)ps305d.system_parameters.actual_voltage_data / 100 <4.5))
+			  goto open_gear_5;
 			JK_1_HIGH;
 			JK_2_LOW;
 		}
 		// 标记变压器初始化完成（用于输出控制）
 
 		ps305d.init_transformer_control = true;
+		
+		
+		
+		
 	}
 }

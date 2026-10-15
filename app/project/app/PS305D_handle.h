@@ -147,8 +147,11 @@ typedef struct
 	uint16_t mod1_set_voltage_data;
 	uint16_t last_mod1_set_voltage_data;
 	
+	
 	uint16_t mod1_set_current_data;
 	uint16_t last_mod1_set_current_data;
+	
+ 
 	
 	uint16_t mod2_set_voltage_data;
 	uint16_t last_mod2_set_voltage_data;
@@ -156,17 +159,22 @@ typedef struct
 	uint16_t mod2_set_current_data;
 	uint16_t last_mod2_set_current_data;
 	
+	 
+	
 	uint16_t mod3_set_voltage_data;
 	uint16_t last_mod3_set_voltage_data;
 	
 	uint16_t mod3_set_current_data;
 	uint16_t last_mod3_set_current_data;
+	 
 	
 	uint16_t mod4_set_voltage_data;
 	uint16_t last_mod4_set_voltage_data;
 	
 	uint16_t mod4_set_current_data;
 	uint16_t last_mod4_set_current_data;
+	
+ 
 	
 	uint16_t ntc_value;
 	
@@ -202,6 +210,10 @@ typedef struct
 	
 	bool led_error_flicker_display_flag;
 	bool last_led_error_flicker_display_flag;
+	
+	bool reset_flag;
+	uint16_t reset_time;
+	
 	
 	int check_cur_times;
 } General_parameters_t;

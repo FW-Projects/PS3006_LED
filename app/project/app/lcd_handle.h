@@ -35,6 +35,8 @@
 #define CHAR_H LCDSEG_B + LCDSEG_C + LCDSEG_E + LCDSEG_F + LCDSEG_G
 #define CHAR_n LCDSEG_A + LCDSEG_B + LCDSEG_C + LCDSEG_E + LCDSEG_F
 
+#define CHAR_reset LCDSEG_G
+
 typedef enum
 {
 	CV_CONTOCP = 0xa0,/* CV & CONT_OCP */

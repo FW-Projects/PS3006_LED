@@ -6,7 +6,7 @@
 
 
 
-// DMA 缓存 (16个长度，正好14位)
+// DMA 禄潞麓忙 (16赂枚鲁陇露脠拢卢脮媒潞脙14脦禄)
 uint16_t adc_dma_buf[OVER_SAMPLE_TIMES] = {0};
 
 
@@ -52,10 +52,10 @@ uint16_t get_adcval(adc_channel_select_type adc_channel)
 }
 
 /*
-*获取adc平均值
-*adc_channel：要获取的通道
-*times：总次数
-*去掉第一和最后一个数据再取平均值。
+*禄帽脠隆adc脝陆戮霉脰碌
+*adc_channel拢潞脪陋禄帽脠隆碌脛脥篓碌脌
+*times拢潞脳脺麓脦脢媒
+*脠楼碌么碌脷脪禄潞脥脳卯潞贸脪禄赂枚脢媒戮脻脭脵脠隆脝陆戮霉脰碌隆拢
 */
 
 uint16_t get_adcval_average(adc_channel_select_type adc_channel, uint8_t times)
@@ -64,17 +64,17 @@ uint16_t get_adcval_average(adc_channel_select_type adc_channel, uint8_t times)
     uint32_t adc_valsum = 0;
     uint8_t cut;
 
-    for (cut = 0; cut < times; cut++)							//多次获取adc的值
+    for (cut = 0; cut < times; cut++)							//露脿麓脦禄帽脠隆adc碌脛脰碌
     {
         adc_val[cut] = get_adcval(adc_channel);
     }
 
-    for (cut = 1; cut < times - 1; cut++)						//去掉第一次和最后一次的值
+    for (cut = 1; cut < times - 1; cut++)						//脠楼碌么碌脷脪禄麓脦潞脥脳卯潞贸脪禄麓脦碌脛脰碌
     {
         adc_valsum += adc_val[cut];
     }
 
-    return adc_valsum / (times - 2);						//返回平均值
+    return adc_valsum / (times - 2);						//路碌禄脴脝陆戮霉脰碌
 }
 
 
@@ -99,10 +99,10 @@ uint32_t move_average_filter(filter_t *filter)
 
 
 /*
-*过采样
-*adc_channel：要获取的通道
-*times：总次数
-*去掉第一和最后一个数据再取平均值。
+*鹿媒虏脡脩霉
+*adc_channel拢潞脪陋禄帽脠隆碌脛脥篓碌脌
+*times拢潞脳脺麓脦脢媒
+*脠楼碌么碌脷脪禄潞脥脳卯潞贸脪禄赂枚脢媒戮脻脭脵脠隆脝陆戮霉脰碌隆拢
 */
 uint32_t moving_average(filter_t *f, uint32_t new_val)
 {
@@ -115,7 +115,7 @@ uint32_t moving_average(filter_t *f, uint32_t new_val)
     }
     else
     {
-        // 真正滑窗：减旧值 + 加新值
+        // 脮忙脮媒禄卢麓掳拢潞录玫戮脡脰碌 + 录脫脨脗脰碌
         f->sum -= f->input_data[f->index];
         f->input_data[f->index] = new_val;
         f->sum += new_val;
@@ -125,33 +125,33 @@ uint32_t moving_average(filter_t *f, uint32_t new_val)
 }
 
 
-// 求平均：采10次 → 去掉首尾 → 求平均（稳定滤波）
+// 脟贸脝陆戮霉拢潞虏脡10麓脦 隆煤 脠楼碌么脢脳脦虏 隆煤 脟贸脝陆戮霉拢篓脦脠露篓脗脣虏篓拢漏
 uint16_t get_average(void)
 {
     uint16_t adc_val[10];
     uint32_t adc_valsum = 0;
     uint8_t cut;
 
-    // 连续采集 10 次 13bit 过采样值
+    // 脕卢脨酶虏脡录炉 10 麓脦 13bit 鹿媒虏脡脩霉脰碌
     for (cut = 0; cut < 10; cut++)
     {
-        uint32_t sum = 0;  // ? 每次必须清零！
+        uint32_t sum = 0;  // ? 脙驴麓脦卤脴脨毛脟氓脕茫拢隆
 
-        // 4次过采样累加
+        // 4麓脦鹿媒虏脡脩霉脌脹录脫
         for(uint8_t i=0; i<OVER_SAMPLE_TIMES; i++)
         {
             sum += adc_dma_buf[i];
         }
 
-        adc_val[cut] = sum >> OVERSAMPLE_RIGHT_SHIFT; // 13bit值
+        adc_val[cut] = sum >> OVERSAMPLE_RIGHT_SHIFT; // 13bit脰碌
     }
 
-    // 去掉第 0 个和第 9 个，累加中间 8 个
+    // 脠楼碌么碌脷 0 赂枚潞脥碌脷 9 赂枚拢卢脌脹录脫脰脨录盲 8 赂枚
     for (cut = 1; cut < 9; cut++)
     {
         adc_valsum += adc_val[cut];
     }
 
-    // 返回 8个的平均值
+    // 路碌禄脴 8赂枚碌脛脝陆戮霉脰碌
     return adc_valsum / 8;
 }

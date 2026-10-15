@@ -224,7 +224,7 @@ void feed_dog_task(void)
   {
     first_in = TRUE;
     /* if enabled, please feed the dog through wdt_counter_reload() function */
-//    wdt_enable();
+    wdt_enable();
   }
 
   wdt_counter_reload();
@@ -253,12 +253,12 @@ void beep_task(void)
 
 void Output_task(void)
 {
-#if 1
+#if 0
   if (ps305d.output_state == OUTPUT)
     Power_Output_Control_Loop();
 #endif
 
-#if 0
+#if 1
 	Power_Output_Control_Loop();
 #endif
 }
