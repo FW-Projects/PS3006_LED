@@ -1,5 +1,5 @@
 ./objects/eventrecorder.o: \
-  D:\keil5.42\ARM\CMSIS-View\1.2.0\EventRecorder\Source\EventRecorder.c \
+  D:\Work\ Program\Keil_v5\ARM\Packs\ARM\CMSIS-View\1.2.0\EventRecorder\Source\EventRecorder.c \
   RTE\_AT32F403ARGT7_WorkBench\Pre_Include_Global.h \
   RTE\_AT32F403ARGT7_WorkBench\RTE_Components.h \
   ..\..\libraries\cmsis\cm4\device_support\at32f403a_407.h \
@@ -20,5 +20,5 @@
   ..\..\libraries\drivers\inc\at32f403a_407_tmr.h \
   ..\..\libraries\drivers\inc\at32f403a_407_usart.h \
   ..\..\libraries\drivers\inc\at32f403a_407_wdt.h \
-  D:\keil5.42\ARM\CMSIS-View\1.2.0\EventRecorder\Include\EventRecorder.h \
+  D:\Work\ Program\Keil_v5\ARM\Packs\ARM\CMSIS-View\1.2.0\EventRecorder\Include\EventRecorder.h \
   RTE\CMSIS-View\EventRecorderConf.h

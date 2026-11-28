@@ -44,8 +44,8 @@
 
 /* private define ------------------------------------------------------------*/
 /* add user code begin private define */
-#define LOCAL_DEVICE_ID_1  0x02
-#define LOCAL_DEVICE_ID_2  0x04
+#define LOCAL_DEVICE_ID_1  0x03
+#define LOCAL_DEVICE_ID_2  0x00
 /* add user code end private define */
 
 /* private macro -------------------------------------------------------------*/
@@ -540,8 +540,8 @@ void usart1_connet_pc(void)
     usart1_tx_buff[6] = 0x0A;
 	
     usart1_tx_buff[7] = 0x01;
-    usart1_tx_buff[8] = 0x05;
-    usart1_tx_buff[9] = 0x09;
+    usart1_tx_buff[8] = 0x00;
+    usart1_tx_buff[9] = 0x01;
 	
     usart1_tx_buff[10] = 0x01;
     usart1_tx_buff[11] = 0x00;

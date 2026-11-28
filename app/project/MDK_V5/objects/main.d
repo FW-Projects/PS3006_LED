@@ -23,9 +23,9 @@
   ..\inc\wk_usart.h ..\inc\wk_wdt.h ..\inc\wk_dma.h ..\inc\wk_gpio.h \
   ..\inc\wk_system.h ..\inc\iap.h ..\system\tmt.h \
   ..\app\PC_comm_handle.h ..\drive\at32_Usart.h \
-  D:\keil5.42\ARM\CMSIS-View\1.2.0\EventRecorder\Include\EventRecorder.h \
-  D:\keil5.42\GorgonMeducer\perf_counter\2.4.0\perf_counter.h \
-  D:\keil5.42\GorgonMeducer\perf_counter\2.4.0\perfc_port_default.h \
+  D:\Work\ Program\Keil_v5\ARM\Packs\ARM\CMSIS-View\1.2.0\EventRecorder\Include\EventRecorder.h \
+  D:\Work\ Program\Keil_v5\ARM\Packs\GorgonMeducer\perf_counter\2.4.0\perf_counter.h \
+  D:\Work\ Program\Keil_v5\ARM\Packs\GorgonMeducer\perf_counter\2.4.0\perfc_port_default.h \
   ..\..\libraries\cmsis\cm4\core_support\cmsis_compiler.h \
   ..\app\lcd_handle.h ..\drive\TM1680.h ..\app\ec11_handle.h \
   ..\drive\EncoderEC11.h ..\app\PS305D_handle.h ..\app\beep_handle.h \

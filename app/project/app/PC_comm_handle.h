@@ -13,8 +13,8 @@
 #define PC_RX_BUFF_SIZE  256
 #define PC_TX_BUFF_SIZE  256
 
-#define LOCAL_DEVICE_ID_1 0x02
-#define LOCAL_DEVICE_ID_2 0x04
+#define LOCAL_DEVICE_ID_1 0x03
+#define LOCAL_DEVICE_ID_2 0x00
 
 #define PC_CRC_BUFF_SIZE 256
 

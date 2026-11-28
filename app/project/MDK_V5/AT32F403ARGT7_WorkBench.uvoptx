@@ -182,7 +182,7 @@
         </Mm>
       </MemoryWindow1>
       <ScvdPack>
-        <Filename>D:\keil5.42\ARM\CMSIS-View\1.2.0\EventRecorder\EventRecorder.scvd</Filename>
+        <Filename>D:\Work Program\Keil_v5\ARM\Packs\ARM\CMSIS-View\1.2.0\EventRecorder\EventRecorder.scvd</Filename>
         <Type>ARM::CMSIS-View@1.2.0</Type>
         <SubType>1</SubType>
       </ScvdPack>
